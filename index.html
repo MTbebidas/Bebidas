@@ -2543,52 +2543,58 @@ footer {
             el.className = esError ? 'error' : '';
         }
 
-        function procesarRetornoMercadoPago() {
-            const parametros = new URLSearchParams(window.location.search);
+        
 
-            if (parametros.get('mp_return') !== '1') return;
+function procesarRetornoMercadoPago() {
+    const parametros = new URLSearchParams(window.location.search);
 
-            const compraId = parametros.get('compra_id');
+    if (parametros.get('mp_return') !== '1') return;
 
-            if (!compraId) {
-                avisoPedido('Volviste de Mercado Pago, pero no pudimos identificar el pedido. Comunicate con nosotros para verificarlo.', true);
-                return;
-            }
+    const compraId = parametros.get('compra_id');
 
-            const clave = 'mt_pedido_whatsapp_' + compraId;
-            const pedidoGuardado = sessionStorage.getItem(clave);
+    if (!compraId) {
+        avisoPedido('Volviste de Mercado Pago, pero no pudimos identificar el pedido. Comunicate con nosotros para verificarlo.', true);
+        return;
+    }
 
-            if (!pedidoGuardado) {
-                avisoPedido('Volviste de Mercado Pago. El pedido se conserva, pero no pudimos recuperar el mensaje de WhatsApp. Comunicate con nosotros indicando tu código de pedido.', true);
-                return;
-            }
+    const clave = 'mt_pedido_whatsapp_' + compraId;
+    const pedidoGuardado = sessionStorage.getItem(clave);
 
-            try {
-                const datos = JSON.parse(pedidoGuardado);
+    if (!pedidoGuardado) {
+        avisoPedido('Volviste de Mercado Pago. No pudimos recuperar el mensaje de WhatsApp. Comunicate con nosotros indicando tu código de pedido.', true);
+        return;
+    }
 
-                if (!datos.url) throw new Error('No se encontró el enlace de WhatsApp.');
+    try {
+        const datos = JSON.parse(pedidoGuardado);
 
-                avisoPedido('Regresaste de Mercado Pago. Revisá el estado del pago y enviá los datos del pedido por WhatsApp.', false);
-
-                const enlace = document.createElement('a');
-                enlace.className = 'btn btn-wa';
-                enlace.href = datos.url;
-                enlace.target = '_blank';
-                enlace.rel = 'noopener noreferrer';
-                enlace.textContent = 'Abrir WhatsApp y enviar pedido';
-                enlace.style.display = 'inline-flex';
-                enlace.style.marginTop = '.7rem';
-                $('estadoPedido').appendChild(document.createElement('br'));
-                $('estadoPedido').appendChild(enlace);
-
-                sessionStorage.removeItem(clave);
-
-                window.history.replaceState({}, document.title, window.location.pathname);
-            } catch (error) {
-                console.error('Error al recuperar el pedido para WhatsApp:', error);
-                avisoPedido('Volviste de Mercado Pago, pero no pudimos recuperar el mensaje de WhatsApp. Comunicate con nosotros para continuar.', true);
-            }
+        if (!datos.url) {
+            throw new Error('No se encontró el enlace de WhatsApp.');
         }
+
+        avisoPedido('Pedido recuperado. Abriendo WhatsApp...', false);
+
+        sessionStorage.removeItem(clave);
+
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+
+        window.location.assign(datos.url);
+
+    } catch (error) {
+        console.error('Error al recuperar el pedido para WhatsApp:', error);
+
+        avisoPedido(
+            'Volviste de Mercado Pago, pero no pudimos recuperar el mensaje de WhatsApp.',
+            true
+        );
+    }
+}
+
+
 
         function armarMensaje(codigo, nombre, telefono, direccion, nota, medioPago, subtotal, descuento, totalFinal) {
 
