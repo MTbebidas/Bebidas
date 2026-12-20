@@ -1554,7 +1554,7 @@ footer {
                         <div id="vasoFoto"></div>
                         <div>
                             <strong>Vaso descartable de 1 litro</strong>
-                            <span class="badge">$500</span>
+                            <span class="badge" id="precioVaso">$500</span>
                             <p>Uno por cada combo</p>
                         </div>
                     </div>
@@ -1572,7 +1572,7 @@ footer {
                 <div class="resumen">
                     <p class="resumen-detalle" id="resumenDetalle"></p>
                     <div class="resumen-total">Total: <span id="resumenTotal"></span></div>
-                    <button type="button" class="btn" id="btnAgregarPedido">Agregar pedido al carrito</button>
+                    <button type="button" class="btn" id="btnAgregarPedido" disabled>Agregar pedido al carrito</button>
                 </div>
             </div>
         </section>
@@ -1767,54 +1767,54 @@ footer {
 
         // 2) Combos y bebidas disponibles
         const extras = [
-            { nombre: 'Monster 473 cc', precio: 3400, imagen: 'Sky Berry + Monster.png' },
-            { nombre: 'Speed XL 473 cc', precio: 2800, imagen: 'Sky Berry + Speed XL.png' },
-            { nombre: 'Speed Energy 250 cc', precio: 1800, imagen: '' },
-            { nombre: 'Sprite 2,25 L', precio: 5600, imagen: 'Sky Berry + Sprite.png' },
-            { nombre: 'Baggio multifruta 1 L', precio: 2400, imagen: 'Sky Berry + Baggio multifruta.png' }
+            { nombre: 'Monster 473 cc', precio: 3400, clavePrecio: 'extra_monster', imagen: 'Sky Berry + Monster.png' },
+            { nombre: 'Speed XL 473 cc', precio: 2800, clavePrecio: 'extra_speed_xl', imagen: 'Sky Berry + Speed XL.png' },
+            { nombre: 'Speed Energy 250 cc', precio: 1800, clavePrecio: 'extra_speed_energy', imagen: '' },
+            { nombre: 'Sprite 2,25 L', precio: 5600, clavePrecio: 'extra_sprite', imagen: 'Sky Berry + Sprite.png' },
+            { nombre: 'Baggio multifruta 1 L', precio: 2400, clavePrecio: 'extra_baggio', imagen: 'Sky Berry + Baggio multifruta.png' }
         ];
-
-        const PRECIO_SKYY = 13500;
-        const PRECIO_SMIRNOFF = 13000;
 
         const bases = [
             {
                 nombre: 'Skyy',
+                clavePrecio: 'combo_skyy_base',
                 emoji: '',
                 sabores: ['Cosmic', 'Berry', 'Citrus'],
                 vaso: true,
-                precioBase: PRECIO_SKYY,
+                precioBase: 0,
                 acomp: extras
             },
             {
                 nombre: 'Federico de Alvear',
+                clavePrecio: 'combo_federico_base',
                 emoji: '',
                 sabores: null,
                 vaso: false,
                 precioBase: 0,
                 acomp: [
-                    { nombre: 'Speed XL 473 cc', precio: 8100, imagen: '' },
-                    { nombre: 'Monster 473 cc', precio: 8700, imagen: '' },
-                    { nombre: 'Speed Energy 250 cc', precio: 7100, imagen: '' }
+                    { nombre: 'Speed XL 473 cc', precio: 8100, clavePrecio: 'federico_speed_xl', imagen: '' },
+                    { nombre: 'Monster 473 cc', precio: 8700, clavePrecio: 'federico_monster', imagen: '' },
+                    { nombre: 'Speed Energy 250 cc', precio: 7100, clavePrecio: 'federico_speed_energy', imagen: '' }
                 ]
             },
             {
                 nombre: 'Fernet Branca',
+                clavePrecio: 'combo_fernet_base',
                 emoji: '',
                 sabores: null,
                 vaso: false,
                 precioBase: 0,
                 acomp: [
-                    { nombre: 'Coca-Cola 2,25 L', precio: 22900, imagen: 'Fernet Branca + Coca-Cola.png' }
+                    { nombre: 'Coca-Cola 2,25 L', precio: 22900, clavePrecio: 'fernet_coca_cola', imagen: 'Fernet Branca + Coca-Cola.png' }
                 ]
             },
             {
                 nombre: 'Smirnoff',
+                clavePrecio: 'combo_smirnoff_base',
                 emoji: '',
                 sabores: ['Raspberry', 'Watermelon', 'Spicy Tamarind'],
                 vaso: false,
-                hielo: 500,
-                precioBase: PRECIO_SMIRNOFF,
+                precioBase: 0,
                 acomp: extras
             }
         ];
@@ -1823,19 +1823,22 @@ footer {
 
         // 3) Bebidas individuales
         const productos = [
-            { emoji: '🥃', nombre: 'Fernet Branca', detalle: '450 cc', precio: 17300, imagen: 'branca.png' },
-            { emoji: '🥤', nombre: 'Coca-Cola', detalle: '2,25 L', precio: 5600, imagen: 'coca.png' },
-            { emoji: '🥤', nombre: 'Sprite', detalle: '2,25 L', precio: 5600, imagen: 'sprite.png' },
-            { emoji: '🍺', nombre: 'Brahma', detalle: 'Pack x4 latas de 710 cc', precio: 13200, imagen: 'Brahma.png' },
-            { emoji: '🥂', nombre: 'Federico de Alvear Extra Dulce', detalle: '750 cc', precio: 5300, imagen: 'federico.png' },
-            { emoji: '🍓', nombre: 'Smirnoff Berry', detalle: 'Lata 473 cc', precio: 3400, imagen: 'smirnoff.png' },
-            { emoji: '⚡', nombre: 'Monster', detalle: '473 cc', precio: 3400, imagen: 'monster.png' },
-            { emoji: '⚡', nombre: 'Speed XL', detalle: '473 cc', precio: 2800, imagen: 'speed.png' },
-            { emoji: '⚡', nombre: 'Speed Energy', detalle: '250 cc', precio: 1800, imagen: 'speed250.png' },
-            { emoji: '🧃', nombre: 'Baggio multifruta', detalle: '1 L', precio: 2400, imagen: 'baggio.png' },
-            { emoji: '🍇', nombre: 'Sky Berry', detalle: '', precio: 13500, imagen: 'sky.png' },
-            { emoji: '🍇', nombre: 'Hielo', detalle: '', precio: 500, imagen: 'hielo.png' }
+            { emoji: '🥃', nombre: 'Fernet Branca', detalle: '450 cc', precio: 17300, clavePrecio: 'fernet_branca_450', imagen: 'branca.png' },
+            { emoji: '🥤', nombre: 'Coca-Cola', detalle: '2,25 L', precio: 5600, clavePrecio: 'coca_cola_225', imagen: 'coca.png' },
+            { emoji: '🥤', nombre: 'Sprite', detalle: '2,25 L', precio: 5600, clavePrecio: 'sprite_225', imagen: 'sprite.png' },
+            { emoji: '🍺', nombre: 'Brahma', detalle: 'Pack x4 latas de 710 cc', precio: 13200, clavePrecio: 'brahma_pack_4', imagen: 'Brahma.png' },
+            { emoji: '🥂', nombre: 'Federico de Alvear Extra Dulce', detalle: '750 cc', precio: 5300, clavePrecio: 'federico_extra_dulce', imagen: 'federico.png' },
+            { emoji: '🍓', nombre: 'Smirnoff Berry', detalle: 'Lata 473 cc', precio: 3400, clavePrecio: 'smirnoff_berry', imagen: 'smirnoff.png' },
+            { emoji: '⚡', nombre: 'Monster', detalle: '473 cc', precio: 3400, clavePrecio: 'monster_473', imagen: 'monster.png' },
+            { emoji: '⚡', nombre: 'Speed XL', detalle: '473 cc', precio: 2800, clavePrecio: 'speed_xl_473', imagen: 'speed.png' },
+            { emoji: '⚡', nombre: 'Speed Energy', detalle: '250 cc', precio: 1800, clavePrecio: 'speed_energy_250', imagen: 'speed250.png' },
+            { emoji: '🧃', nombre: 'Baggio multifruta', detalle: '1 L', precio: 2400, clavePrecio: 'baggio_multifruta', imagen: 'baggio.png' },
+            { emoji: '🍇', nombre: 'Sky Berry', detalle: '', precio: 13500, clavePrecio: 'sky_berry', imagen: 'sky.png' },
+            { emoji: '🍇', nombre: 'Hielo', detalle: '', precio: 500, clavePrecio: 'hielo', imagen: 'hielo.png' }
         ];
+
+        let precioHielo = 500;
+        let precioVaso = 500;
 
         const carrito = [];
         let codigoPromocionalAplicado = null;
@@ -2091,7 +2094,7 @@ footer {
         }
 
         function renderHielo() {
-            const recargo = estado.base.hielo || 500;
+            const recargo = precioHielo;
 
             $('opHielo').replaceChildren(...['Con hielo', 'Sin hielo'].map(h =>
                 opcion(
@@ -2135,11 +2138,11 @@ footer {
             });
 
             if (estado.hielo === 'Con hielo') {
-                total += (b.hielo || 500) * estado.cant;
+                total += precioHielo * estado.cant;
             }
 
             if (b.vaso) {
-                total += 500 * estado.cant;
+                total += precioVaso * estado.cant;
             }
 
             return total;
@@ -2186,14 +2189,6 @@ footer {
             emoji: '🥤',
             nombre: 'Vaso descartable de 1 litro'
         }));
-
-        estado.cantidadesAcomp = estado.base.acomp.map(() => 0);
-
-        renderBase();
-        renderSabor();
-        renderAcomp();
-        renderHielo();
-        actualizar();
 
         // ---- 3) Bebidas individuales ----
         function botonCant(texto, aria, fn) {
@@ -2279,8 +2274,6 @@ footer {
         }
 
         const grilla = $('grillaProductos');
-        productos.forEach(p => grilla.appendChild(crearCard(p)));
-
         // ---- Buscador de productos ----
 
         const buscador = $('buscadorProductos');
@@ -3063,6 +3056,87 @@ footer {
             document.getElementById('mtcRegistroEstado').textContent = '';
             document.getElementById('mtcListaRecompensas').textContent = '';
         });
+
+        // =============== CATÁLOGO DE PRECIOS: SUPABASE ===============
+
+        async function iniciarCatalogo() {
+            const botonAgregar = $('btnAgregarPedido');
+            botonAgregar.disabled = true;
+            $('resumenDetalle').textContent = 'Cargando precios...';
+            grilla.textContent = 'Cargando productos...';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('catalogo_precios')
+                    .select('clave, precio');
+
+                if (error) throw error;
+                if (!Array.isArray(data)) {
+                    throw new Error('Supabase no devolvió el catálogo de precios.');
+                }
+
+                const precios = new Map(
+                    data.map(item => [item.clave, Number(item.precio)])
+                );
+
+                function obtenerPrecio(clave) {
+                    if (!precios.has(clave) || !Number.isFinite(precios.get(clave))) {
+                        throw new Error('No se encontró un precio válido para la clave: ' + clave);
+                    }
+
+                    return precios.get(clave);
+                }
+
+                function actualizarPrecio(objeto) {
+                    objeto.precio = obtenerPrecio(objeto.clavePrecio);
+                }
+
+                // Precios de los acompañantes generales.
+                extras.forEach(actualizarPrecio);
+
+                // Precios base y acompañantes particulares de cada combo.
+                bases.forEach(base => {
+                    base.precioBase = obtenerPrecio(base.clavePrecio);
+                    base.acomp.forEach(actualizarPrecio);
+                });
+
+                // Precios de las bebidas individuales.
+                productos.forEach(actualizarPrecio);
+
+                // Precios comunes de hielo y vaso.
+                precioHielo = obtenerPrecio('hielo');
+                precioVaso = obtenerPrecio('vaso');
+
+                // Mostrar los precios actualizados en la página.
+                $('precioVaso').textContent = fmt(precioVaso);
+
+                estado.cantidadesAcomp = estado.base.acomp.map(() => 0);
+
+                renderBase();
+                renderSabor();
+                renderAcomp();
+                renderHielo();
+                actualizar();
+
+                grilla.replaceChildren();
+                productos.forEach(p => grilla.appendChild(crearCard(p)));
+                buscarProductos();
+
+                botonAgregar.disabled = false;
+
+            } catch (error) {
+                console.error('Error al cargar el catálogo de precios:', error);
+
+                $('resumenDetalle').textContent =
+                    'No se pudieron cargar los precios. Recargá la página o intentá más tarde.';
+
+                grilla.textContent = 'No se pudieron cargar los productos.';
+                $('sinResultados').hidden = true;
+                botonAgregar.disabled = true;
+            }
+        }
+
+        iniciarCatalogo();
 
         // =============== FIN MT CLUB: SUPABASE ===============
 
