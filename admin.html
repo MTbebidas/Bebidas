@@ -572,126 +572,126 @@
 
                 <div class="contenido-admin">
 
-                    <section id="seccionPedidos"> 
+                    <section id="seccionPedidos">
                         <div class="panel">
-                <div class="barra">
-                    <div>
-                        <h2>Administración</h2>
-                        <p class="estado" id="adminIdentidad"></p>
-                    </div>
+                            <div class="barra">
+                                <div>
+                                    <h2>Administración</h2>
+                                    <p class="estado" id="adminIdentidad"></p>
+                                </div>
 
-                    <button type="button" class="btn-secundario" id="btnSalir">
-                        Cerrar sesión
-                    </button>
-                </div>
-            </div>
-
-
-            <!-- ESTADÍSTICAS DEL NEGOCIO -->
-            <div class="panel">
-
-                <div class="barra">
-                    <h2>Estadísticas del negocio</h2>
-
-                    <button type="button" id="btnActualizarEstadisticas">
-                        Actualizar
-                    </button>
-                </div>
-
-                <p class="estado" id="estadoEstadisticas"></p>
-
-                <div class="estadisticas">
-
-                    <div class="tarjeta-estadistica">
-                        <p>Pedidos registrados</p>
-                        <strong id="totalVentas">0</strong>
-                    </div>
-
-                    <div class="tarjeta-estadistica estadistica-ingresos">
-                        <p>Ingresos</p>
-                        <strong id="totalIngresos">$0</strong>
-                    </div>
-
-                    <div class="tarjeta-estadistica estadistica-aprobados">
-                        <p>Pedidos aprobados</p>
-                        <strong id="totalAprobados">0</strong>
-                    </div>
-
-                    <div class="tarjeta-estadistica estadistica-rechazados">
-                        <p>Pedidos rechazados</p>
-                        <strong id="totalRechazados">0</strong>
-                    </div>
-
-                </div>
-
-            </div>
+                                <button type="button" class="btn-secundario" id="btnSalir">
+                                    Cerrar sesión
+                                </button>
+                            </div>
+                        </div>
 
 
-            <!-- COMPRAS PENDIENTES -->
-            <div class="panel">
+                        <!-- ESTADÍSTICAS DEL NEGOCIO -->
+                        <div class="panel">
 
-                <div class="barra">
-                    <h2>Compras pendientes</h2>
+                            <div class="barra">
+                                <h2>Estadísticas del negocio</h2>
 
-                    <button type="button" id="btnActualizar">
-                        Actualizar
-                    </button>
-                </div>
+                                <button type="button" id="btnActualizarEstadisticas">
+                                    Actualizar
+                                </button>
+                            </div>
 
-                <label for="buscadorCompras">
-                    Buscar pedido por código, nombre o teléfono
-                </label>
+                            <p class="estado" id="estadoEstadisticas"></p>
 
-                <input
-                    type="search"
-                    id="buscadorCompras"
-                    placeholder="Ej: 1234, Pedro o 1127063086"
-                >
+                            <div class="estadisticas">
 
-                <p class="estado" id="estadoCompras" role="status"></p>
+                                <div class="tarjeta-estadistica">
+                                    <p>Pedidos registrados</p>
+                                    <strong id="totalVentas">0</strong>
+                                </div>
 
-                <div id="listaCompras"></div>
+                                <div class="tarjeta-estadistica estadistica-ingresos">
+                                    <p>Ingresos</p>
+                                    <strong id="totalIngresos">$0</strong>
+                                </div>
 
-            </div>
+                                <div class="tarjeta-estadistica estadistica-aprobados">
+                                    <p>Pedidos aprobados</p>
+                                    <strong id="totalAprobados">0</strong>
+                                </div>
+
+                                <div class="tarjeta-estadistica estadistica-rechazados">
+                                    <p>Pedidos rechazados</p>
+                                    <strong id="totalRechazados">0</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
 
 
-            <!-- HISTORIAL DE COMPRAS -->
-            <div class="panel">
+                        <!-- COMPRAS PENDIENTES -->
+                        <div class="panel">
 
-                <div class="barra">
-                    <h2>Historial de compras</h2>
+                            <div class="barra">
+                                <h2>Compras pendientes</h2>
 
-                    <button type="button" id="btnActualizarHistorial">
-                        Cargar historial
-                    </button>
-                </div>
+                                <button type="button" id="btnActualizar">
+                                    Actualizar
+                                </button>
+                            </div>
 
-                <label for="filtroHistorial">
-                    Filtrar compras
-                </label>
+                            <label for="buscadorCompras">
+                                Buscar pedido por código, nombre o teléfono
+                            </label>
 
-                <select id="filtroHistorial">
-                    <option value="todas">Todas las compras</option>
-                    <option value="aprobada">Aprobadas</option>
-                    <option value="rechazada">Rechazadas</option>
-                    <option value="cancelada">Canceladas</option>
-                </select>
+                            <input
+                                type="search"
+                                id="buscadorCompras"
+                                placeholder="Ej: 1234, Pedro o 1127063086"
+                            >
 
-                <label for="buscadorHistorial">
-                    Buscar en el historial por código, nombre o teléfono
-                </label>
+                            <p class="estado" id="estadoCompras" role="status"></p>
 
-                <input
-                    type="search"
-                    id="buscadorHistorial"
-                    placeholder="Ej: 1234, Pedro o 1127063086"
-                >
+                            <div id="listaCompras"></div>
 
-                <p class="estado" id="estadoHistorial" role="status"></p>
+                        </div>
 
-                <div id="listaHistorial"></div>
 
-            </div>
+                        <!-- HISTORIAL DE COMPRAS -->
+                        <div class="panel">
+
+                            <div class="barra">
+                                <h2>Historial de compras</h2>
+
+                                <button type="button" id="btnActualizarHistorial">
+                                    Cargar historial
+                                </button>
+                            </div>
+
+                            <label for="filtroHistorial">
+                                Filtrar compras
+                            </label>
+
+                            <select id="filtroHistorial">
+                                <option value="todas">Todas las compras</option>
+                                <option value="aprobada">Aprobadas</option>
+                                <option value="rechazada">Rechazadas</option>
+                                <option value="cancelada">Canceladas</option>
+                            </select>
+
+                            <label for="buscadorHistorial">
+                                Buscar en el historial por código, nombre o teléfono
+                            </label>
+
+                            <input
+                                type="search"
+                                id="buscadorHistorial"
+                                placeholder="Ej: 1234, Pedro o 1127063086"
+                            >
+
+                            <p class="estado" id="estadoHistorial" role="status"></p>
+
+                            <div id="listaHistorial"></div>
+
+                        </div>
 
                     </section>
 
