@@ -1180,6 +1180,61 @@ h2::before {
     font-size: .9rem;
 }
 
+.mtc-recompensa-card {
+    margin-top: .8rem;
+    padding: 1rem;
+    border: 1px solid rgba(69,214,154,.3);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(69,214,154,.09), rgba(189,92,255,.08));
+}
+
+.mtc-recompensa-card p {
+    margin: 0 0 .65rem;
+}
+
+.mtc-codigo-fila {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.mtc-codigo {
+    flex: 1 1 150px;
+    min-width: 0;
+    padding: .7rem .8rem;
+    border: 1px dashed rgba(69,214,154,.55);
+    border-radius: 9px;
+    background: rgba(0,0,0,.2);
+    color: #8df0bd;
+    font-size: 1.05rem;
+    font-weight: 850;
+    letter-spacing: .08em;
+    overflow-wrap: anywhere;
+}
+
+.mtc-copiar-codigo {
+    padding: .7rem .9rem;
+    border: 1px solid rgba(69,214,154,.35);
+    border-radius: 9px;
+    background: rgba(69,214,154,.12);
+    color: #9af0c2;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.mtc-copiar-codigo:hover {
+    background: rgba(69,214,154,.22);
+    border-color: var(--ok);
+}
+
+.mtc-codigo-estado {
+    min-height: 1.2rem;
+    margin: .5rem 0 0 !important;
+    color: var(--ok);
+    font-size: .82rem;
+}
+
 .mtc-status {
     min-height: 1.4rem;
     margin: .7rem 0 0;
@@ -2894,11 +2949,76 @@ footer {
                         'Tenés ' + recompensas.length +
                         ' recompensa(s) disponible(s).';
 
-                    listaRecompensas.innerHTML = recompensas.map((r, i) =>
-                        '<p>🎁 Recompensa ' + (i + 1) + ': ' +
-                        Number(r.porcentaje_descuento) +
-                        '% de descuento disponible.</p>'
-                    ).join('');
+                    listaRecompensas.replaceChildren();
+
+                    recompensas.forEach((r, i) => {
+                        const tarjeta = document.createElement('div');
+                        tarjeta.className = 'mtc-recompensa-card';
+
+                        const descripcion = document.createElement('p');
+                        descripcion.textContent =
+                            '🎁 Recompensa ' + (i + 1) + ': ' +
+                            Number(r.porcentaje_descuento) +
+                            '% de descuento disponible.';
+                        tarjeta.appendChild(descripcion);
+
+                        if (r.codigo_promocional) {
+                            const indicacion = document.createElement('p');
+                            indicacion.textContent =
+                                'Este es tu código personal. Ingresalo al realizar tu pedido.';
+                            tarjeta.appendChild(indicacion);
+
+                            const filaCodigo = document.createElement('div');
+                            filaCodigo.className = 'mtc-codigo-fila';
+
+                            const codigo = document.createElement('strong');
+                            codigo.className = 'mtc-codigo';
+                            codigo.textContent = r.codigo_promocional;
+                            filaCodigo.appendChild(codigo);
+
+                            const copiar = document.createElement('button');
+                            copiar.type = 'button';
+                            copiar.className = 'mtc-copiar-codigo';
+                            copiar.textContent = 'Copiar código';
+                            copiar.addEventListener('click', async () => {
+                                try {
+                                    if (navigator.clipboard && window.isSecureContext) {
+                                        await navigator.clipboard.writeText(r.codigo_promocional);
+                                    } else {
+                                        const campoTemporal = document.createElement('textarea');
+                                        campoTemporal.value = r.codigo_promocional;
+                                        campoTemporal.style.position = 'fixed';
+                                        campoTemporal.style.opacity = '0';
+                                        document.body.appendChild(campoTemporal);
+                                        campoTemporal.select();
+                                        const copiado = document.execCommand('copy');
+                                        campoTemporal.remove();
+                                        if (!copiado) throw new Error('No se pudo copiar el código.');
+                                    }
+
+                                    copiar.textContent = '¡Copiado!';
+                                    estadoCopia.textContent = 'Código copiado al portapapeles.';
+                                } catch (error) {
+                                    estadoCopia.textContent =
+                                        'No se pudo copiar automáticamente. Seleccioná el código para copiarlo.';
+                                }
+                            });
+                            filaCodigo.appendChild(copiar);
+                            tarjeta.appendChild(filaCodigo);
+
+                            const estadoCopia = document.createElement('p');
+                            estadoCopia.className = 'mtc-codigo-estado';
+                            estadoCopia.setAttribute('role', 'status');
+                            tarjeta.appendChild(estadoCopia);
+                        } else {
+                            const aviso = document.createElement('p');
+                            aviso.textContent =
+                                'No pudimos recuperar el código de esta recompensa. Comunicate con nosotros para recibir asistencia.';
+                            tarjeta.appendChild(aviso);
+                        }
+
+                        listaRecompensas.appendChild(tarjeta);
+                    });
                 } else {
                     textoRecompensa.textContent =
                         'Todavía no tenés recompensas disponibles.';
