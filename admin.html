@@ -342,6 +342,16 @@
             background: rgba(255,210,63,.12);
         }
 
+        .estado-reembolsada {
+            color: #ffd23f;
+            background: rgba(255,210,63,.12);
+        }
+
+        .btn-reembolsar {
+            background: #ffd23f;
+            color: #21152f;
+        }
+
         footer {
             padding: 2rem 1rem;
             text-align: center;
@@ -572,126 +582,127 @@
 
                 <div class="contenido-admin">
 
-                    <section id="seccionPedidos">
+                    <section id="seccionPedidos"> 
                         <div class="panel">
-                            <div class="barra">
-                                <div>
-                                    <h2>Administración</h2>
-                                    <p class="estado" id="adminIdentidad"></p>
-                                </div>
+                <div class="barra">
+                    <div>
+                        <h2>Administración</h2>
+                        <p class="estado" id="adminIdentidad"></p>
+                    </div>
 
-                                <button type="button" class="btn-secundario" id="btnSalir">
-                                    Cerrar sesión
-                                </button>
-                            </div>
-                        </div>
-
-
-                        <!-- ESTADÍSTICAS DEL NEGOCIO -->
-                        <div class="panel">
-
-                            <div class="barra">
-                                <h2>Estadísticas del negocio</h2>
-
-                                <button type="button" id="btnActualizarEstadisticas">
-                                    Actualizar
-                                </button>
-                            </div>
-
-                            <p class="estado" id="estadoEstadisticas"></p>
-
-                            <div class="estadisticas">
-
-                                <div class="tarjeta-estadistica">
-                                    <p>Pedidos registrados</p>
-                                    <strong id="totalVentas">0</strong>
-                                </div>
-
-                                <div class="tarjeta-estadistica estadistica-ingresos">
-                                    <p>Ingresos</p>
-                                    <strong id="totalIngresos">$0</strong>
-                                </div>
-
-                                <div class="tarjeta-estadistica estadistica-aprobados">
-                                    <p>Pedidos aprobados</p>
-                                    <strong id="totalAprobados">0</strong>
-                                </div>
-
-                                <div class="tarjeta-estadistica estadistica-rechazados">
-                                    <p>Pedidos rechazados</p>
-                                    <strong id="totalRechazados">0</strong>
-                                </div>
-
-                            </div>
-
-                        </div>
+                    <button type="button" class="btn-secundario" id="btnSalir">
+                        Cerrar sesión
+                    </button>
+                </div>
+            </div>
 
 
-                        <!-- COMPRAS PENDIENTES -->
-                        <div class="panel">
+            <!-- ESTADÍSTICAS DEL NEGOCIO -->
+            <div class="panel">
 
-                            <div class="barra">
-                                <h2>Compras pendientes</h2>
+                <div class="barra">
+                    <h2>Estadísticas del negocio</h2>
 
-                                <button type="button" id="btnActualizar">
-                                    Actualizar
-                                </button>
-                            </div>
+                    <button type="button" id="btnActualizarEstadisticas">
+                        Actualizar
+                    </button>
+                </div>
 
-                            <label for="buscadorCompras">
-                                Buscar pedido por código, nombre o teléfono
-                            </label>
+                <p class="estado" id="estadoEstadisticas"></p>
 
-                            <input
-                                type="search"
-                                id="buscadorCompras"
-                                placeholder="Ej: 1234, Pedro o 1127063086"
-                            >
+                <div class="estadisticas">
 
-                            <p class="estado" id="estadoCompras" role="status"></p>
+                    <div class="tarjeta-estadistica">
+                        <p>Pedidos registrados</p>
+                        <strong id="totalVentas">0</strong>
+                    </div>
 
-                            <div id="listaCompras"></div>
+                    <div class="tarjeta-estadistica estadistica-ingresos">
+                        <p>Ingresos</p>
+                        <strong id="totalIngresos">$0</strong>
+                    </div>
 
-                        </div>
+                    <div class="tarjeta-estadistica estadistica-aprobados">
+                        <p>Pedidos aprobados</p>
+                        <strong id="totalAprobados">0</strong>
+                    </div>
+
+                    <div class="tarjeta-estadistica estadistica-rechazados">
+                        <p>Pedidos rechazados</p>
+                        <strong id="totalRechazados">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
 
 
-                        <!-- HISTORIAL DE COMPRAS -->
-                        <div class="panel">
+            <!-- COMPRAS PENDIENTES -->
+            <div class="panel">
 
-                            <div class="barra">
-                                <h2>Historial de compras</h2>
+                <div class="barra">
+                    <h2>Compras pendientes</h2>
 
-                                <button type="button" id="btnActualizarHistorial">
-                                    Cargar historial
-                                </button>
-                            </div>
+                    <button type="button" id="btnActualizar">
+                        Actualizar
+                    </button>
+                </div>
 
-                            <label for="filtroHistorial">
-                                Filtrar compras
-                            </label>
+                <label for="buscadorCompras">
+                    Buscar pedido por código, nombre o teléfono
+                </label>
 
-                            <select id="filtroHistorial">
-                                <option value="todas">Todas las compras</option>
-                                <option value="aprobada">Aprobadas</option>
-                                <option value="rechazada">Rechazadas</option>
-                                <option value="cancelada">Canceladas</option>
-                            </select>
+                <input
+                    type="search"
+                    id="buscadorCompras"
+                    placeholder="Ej: 1234, Pedro o 1127063086"
+                >
 
-                            <label for="buscadorHistorial">
-                                Buscar en el historial por código, nombre o teléfono
-                            </label>
+                <p class="estado" id="estadoCompras" role="status"></p>
 
-                            <input
-                                type="search"
-                                id="buscadorHistorial"
-                                placeholder="Ej: 1234, Pedro o 1127063086"
-                            >
+                <div id="listaCompras"></div>
 
-                            <p class="estado" id="estadoHistorial" role="status"></p>
+            </div>
 
-                            <div id="listaHistorial"></div>
 
-                        </div>
+            <!-- HISTORIAL DE COMPRAS -->
+            <div class="panel">
+
+                <div class="barra">
+                    <h2>Historial de compras</h2>
+
+                    <button type="button" id="btnActualizarHistorial">
+                        Cargar historial
+                    </button>
+                </div>
+
+                <label for="filtroHistorial">
+                    Filtrar compras
+                </label>
+
+                <select id="filtroHistorial">
+                    <option value="todas">Todas las compras</option>
+                    <option value="aprobada">Aprobadas</option>
+                    <option value="rechazada">Rechazadas</option>
+                    <option value="cancelada">Canceladas</option>
+                    <option value="reembolsada">Reembolsadas</option>
+                </select>
+
+                <label for="buscadorHistorial">
+                    Buscar en el historial por código, nombre o teléfono
+                </label>
+
+                <input
+                    type="search"
+                    id="buscadorHistorial"
+                    placeholder="Ej: 1234, Pedro o 1127063086"
+                >
+
+                <p class="estado" id="estadoHistorial" role="status"></p>
+
+                <div id="listaHistorial"></div>
+
+            </div>
 
                     </section>
 
@@ -1505,6 +1516,13 @@
                     formatearFecha(compra.fecha_aprobacion);
             }
 
+            const fechaReembolso = document.createElement('p');
+
+            if (compra.fecha_reembolso) {
+                fechaReembolso.textContent = 'Fecha de reembolso: ' +
+                    formatearFecha(compra.fecha_reembolso);
+            }
+
             const importe = document.createElement('p');
             importe.className = 'importe';
             importe.textContent = 'Total: ' +
@@ -1527,6 +1545,10 @@
 
             if (compra.fecha_aprobacion) {
                 tarjeta.appendChild(fechaAprobacion);
+            }
+
+            if (compra.fecha_reembolso) {
+                tarjeta.appendChild(fechaReembolso);
             }
 
             // MOSTRAR MOTIVO SI LA COMPRA FUE RECHAZADA
@@ -1554,7 +1576,76 @@
                 detalle
             );
 
+            if (compra.estado === 'aprobada') {
+                const botonReembolsar = crearBotonReembolso(compra);
+                tarjeta.appendChild(botonReembolsar);
+            }
+
             return tarjeta;
+        }
+
+
+        // =====================================
+        // BOTÓN PARA MARCAR REEMBOLSO SIMBÓLICO
+        // =====================================
+
+        function crearBotonReembolso(compra) {
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'btn-reembolsar';
+            boton.textContent = 'Reembolsar (simbólico)';
+
+            boton.addEventListener('click', () => {
+                reembolsarCompraSimbolico(compra.id, boton);
+            });
+
+            return boton;
+        }
+
+        async function reembolsarCompraSimbolico(compraId, boton) {
+            const confirmar = window.confirm(
+                '¿Querés marcar esta compra como reembolsada?\n\n' +
+                'Esta acción es solamente simbólica: no se realizará ningún reembolso en Mercado Pago.'
+            );
+
+            if (!confirmar) return;
+
+            boton.disabled = true;
+            boton.textContent = 'Actualizando...';
+
+            try {
+                const { error } = await supabaseClient.rpc(
+                    'reembolsar_compra_simbolico_admin',
+                    {
+                        p_compra_id: compraId
+                    }
+                );
+
+                if (error) throw error;
+
+                mostrarEstado(
+                    'estadoHistorial',
+                    'La compra fue marcada como reembolsada. No se realizó ningún movimiento de dinero.',
+                    'ok'
+                );
+
+                await Promise.all([
+                    cargarHistorial(),
+                    cargarEstadisticas()
+                ]);
+
+            } catch (error) {
+                console.error(error);
+
+                mostrarEstado(
+                    'estadoHistorial',
+                    error.message || 'No se pudo marcar la compra como reembolsada.',
+                    'error'
+                );
+
+                boton.disabled = false;
+                boton.textContent = 'Reembolsar (simbólico)';
+            }
         }
 
 
@@ -1703,6 +1794,10 @@
 
             if (estado === 'cancelada') {
                 return 'Cancelada';
+            }
+
+            if (estado === 'reembolsada') {
+                return 'Reembolsada';
             }
 
             return estado || '';

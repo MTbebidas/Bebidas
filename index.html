@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Factible Bebidas</title>
+    <title>MT Bebidas</title>
 
     <!-- Biblioteca de Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2543,6 +2543,53 @@ footer {
             el.className = esError ? 'error' : '';
         }
 
+        function procesarRetornoMercadoPago() {
+            const parametros = new URLSearchParams(window.location.search);
+
+            if (parametros.get('mp_return') !== '1') return;
+
+            const compraId = parametros.get('compra_id');
+
+            if (!compraId) {
+                avisoPedido('Volviste de Mercado Pago, pero no pudimos identificar el pedido. Comunicate con nosotros para verificarlo.', true);
+                return;
+            }
+
+            const clave = 'mt_pedido_whatsapp_' + compraId;
+            const pedidoGuardado = sessionStorage.getItem(clave);
+
+            if (!pedidoGuardado) {
+                avisoPedido('Volviste de Mercado Pago. El pedido se conserva, pero no pudimos recuperar el mensaje de WhatsApp. Comunicate con nosotros indicando tu código de pedido.', true);
+                return;
+            }
+
+            try {
+                const datos = JSON.parse(pedidoGuardado);
+
+                if (!datos.url) throw new Error('No se encontró el enlace de WhatsApp.');
+
+                avisoPedido('Regresaste de Mercado Pago. Revisá el estado del pago y enviá los datos del pedido por WhatsApp.', false);
+
+                const enlace = document.createElement('a');
+                enlace.className = 'btn btn-wa';
+                enlace.href = datos.url;
+                enlace.target = '_blank';
+                enlace.rel = 'noopener noreferrer';
+                enlace.textContent = 'Abrir WhatsApp y enviar pedido';
+                enlace.style.display = 'inline-flex';
+                enlace.style.marginTop = '.7rem';
+                $('estadoPedido').appendChild(document.createElement('br'));
+                $('estadoPedido').appendChild(enlace);
+
+                sessionStorage.removeItem(clave);
+
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } catch (error) {
+                console.error('Error al recuperar el pedido para WhatsApp:', error);
+                avisoPedido('Volviste de Mercado Pago, pero no pudimos recuperar el mensaje de WhatsApp. Comunicate con nosotros para continuar.', true);
+            }
+        }
+
         function armarMensaje(codigo, nombre, telefono, direccion, nota, medioPago, subtotal, descuento, totalFinal) {
 
             const lineas = carrito.map(x =>
@@ -2586,6 +2633,7 @@ footer {
 
         $('medioPago').addEventListener('change', actualizarCampoEmail);
         actualizarCampoEmail();
+        procesarRetornoMercadoPago();
 
         $('btnWhatsapp').addEventListener('click', async () => {
             if (enviandoPedido) return;
@@ -2741,6 +2789,26 @@ footer {
                                 : 'Mercado Pago no devolvió un enlace de pago válido.'
                         );
                     }
+
+                    const numero = NUMERO_WHATSAPP.replace(/\D/g, '');
+                    const mensaje = armarMensaje(
+                        envioActual.codigo,
+                        nombre,
+                        telefono,
+                        direccion,
+                        nota,
+                        medioPago,
+                        envioActual.subtotal,
+                        envioActual.descuento,
+                        envioActual.totalFinal
+                    );
+                    const urlWhatsApp = 'https://wa.me/' + numero + '?text=' +
+                        encodeURIComponent(mensaje);
+
+                    sessionStorage.setItem(
+                        'mt_pedido_whatsapp_' + envioActual.compraId,
+                        JSON.stringify({ url: urlWhatsApp, codigo: envioActual.codigo })
+                    );
 
                     avisoPedido(
                         'Pedido ' + envioActual.codigo + ' registrado. Redirigiendo a Mercado Pago...',
